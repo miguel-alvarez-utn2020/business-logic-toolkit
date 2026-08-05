@@ -18,7 +18,11 @@ exists, to define the "denominator" the extraction must cover.
 1. Detect the stack and select the catalog. Evaluá en orden; elegí el PRIMERO
    que matchee:
    - `angular.json` + `nest-cli.json` → references/catalog-angular-nest.md
-   - `angular.json` sin `nest-cli.json` → references/catalog-angular.md
+   - `angular.json` + (`ionic.config.json` o `@ionic/angular` en `package.json`),
+     sin `nest-cli.json` → references/catalog-ionic-angular.md
+     (app móvil híbrida Ionic/Angular — Cordova y/o Capacitor; pantallas = pages,
+     integraciones nativas de primera clase)
+   - `angular.json` sin `nest-cli.json` ni Ionic → references/catalog-angular.md
      (Angular frontend puro: entidades como interfaces/models, sin backend)
    - `package.json` con `react-native` o `expo` (sin `angular.json`) →
      references/catalog-react-native.md (app móvil React Native / Expo)

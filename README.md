@@ -8,7 +8,7 @@ Hace cuatro cosas:
 3. **Guía arreglos de bugs** (`/fix`) con una entrevista estructurada, pensada para que hasta alguien no técnico (ej. un QA) pueda dirigir un fix con precisión.
 4. **Conecta con OpenSpec (SDD)** — genera el *baseline* de specs vivas desde la lógica extraída (`/baseline`) y convierte tareas de Jira en *changes* de OpenSpec con un gate de readiness (`/from-jira`).
 
-**Stacks soportados hoy:** Angular (+ NestJS), Angular frontend, y React Native / Expo. Para otro stack se agrega un "catálogo" de detección (ver más abajo).
+**Stacks soportados hoy:** Angular (+ NestJS), Angular frontend, **Ionic/Angular (móvil híbrida, Cordova/Capacitor)**, y React Native / Expo. Para otro stack se agrega un "catálogo" de detección (ver más abajo).
 
 ---
 
