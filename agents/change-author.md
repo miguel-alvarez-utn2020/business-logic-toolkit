@@ -39,7 +39,10 @@ artifacts instead of code.
      `### Requirement:` with SHALL/MUST + `#### Scenario:` (EXACTLY 4 hashtags) WHEN/THEN.
      Map each acceptance criterion from the brief to a scenario. Every requirement ≥1 scenario.
    - **design.md**: Context (with real file:line), Goals/Non-Goals (non-goals from brief),
-     Decisions (with rationale, applying the stack adaptation), Risks/Trade-offs.
+     Decisions (with rationale, applying the stack adaptation), Risks/Trade-offs. **If the Change-Brief
+     carries a `design_ref` + design digest**, ground the UI decisions in it (real colors/measures/
+     components/states), cite the `design_ref` as source, and adapt to project conventions (theme
+     tokens, not hardcode). Do NOT invent visuals the digest does not show.
    - **tasks.md**: `## N. Group` + `- [ ] N.M` checkboxes. Order per project conventions
      (endpoint → model → datasource/repo → usecase → injection → hook → screen/component →
      estilos → test). Prefix tasks ([usecase][hook][component][estilos][test]…). Include the

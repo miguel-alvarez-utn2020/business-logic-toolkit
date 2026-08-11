@@ -34,13 +34,14 @@ Total = **100**. Umbral **"listo para SDD" ≈ 85%**.
 Nota de pesos: los **Criterios de aceptación** pesan más (25) porque son el corazón del
 spec — cada CA se vuelve un scenario. Un issue sin CA claros produce specs pobres.
 
-## Los adjuntos también resuelven dimensiones
+## Los adjuntos y el diseño también resuelven dimensiones
 
-Muchas tareas de UI llevan el spec en un **adjunto** (PDF de marca, mockup, Figma exportado),
-no en el texto. Si el preflight de token dio OK y `jira-read` leyó los adjuntos, esas dimensiones
-—especialmente **Criterios de aceptación**, **Alcance** y **Objetivo**— pueden resolverse **desde el
-diseño adjunto**, no solo desde la descripción. Un ticket con texto pobre pero un mockup claro puede
-cruzar el umbral legítimamente.
+Muchas tareas de UI llevan el spec en un **adjunto** o en un **diseño** (PDF de marca, mockup,
+Figma, HTML exportado), no en el texto. Si `jira-read` leyó los adjuntos, o si se pasó un diseño
+por `--design` (Figma / path / HTML — ver `design-intake.md`), esas dimensiones —especialmente
+**Criterios de aceptación**, **Alcance** y **Objetivo**— pueden resolverse **desde el diseño**, no
+solo desde la descripción. Un ticket con texto pobre pero un mockup/HTML claro puede cruzar el
+umbral legítimamente.
 
 Degradación (modo solo-texto, sin token):
 - Si el issue tiene adjuntos de diseño que NO se pudieron leer, **no asumas** su contenido y **no

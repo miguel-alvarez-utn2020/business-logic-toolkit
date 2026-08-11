@@ -1,6 +1,6 @@
 ---
 description: Trae una tarea de Jira por su key, evalúa si está lista para SDD (gate de readiness) y arranca un change de OpenSpec. Intake vía skill jira-intake; generación vía subagente change-author. Opcionalmente escribe el avance de vuelta en Jira.
-argument-hint: "<ISSUE-KEY> [--no-writeback]"
+argument-hint: "<ISSUE-KEY> [--design <figma-url|path|jira>] [--no-writeback]"
 ---
 
 Convertí una tarea de Jira en un change de OpenSpec listo para implementar,
@@ -8,6 +8,9 @@ midiendo antes si la tarea está lo suficientemente clara para arrancar SDD.
 
 Parámetros recibidos: $ARGUMENTS
 - Primer argumento = **issue key** de Jira (ej. `CIDI-7446`). Obligatorio.
+- `--design <ref>` (opcional) = diseño visual del change. `<ref>` = URL de Figma (conector MCP),
+  path local (`.html`/imagen/`.pdf`/carpeta) o `jira` (adjuntos del ticket). Ver `references/design-intake.md`.
+  HTML local suele ser lo más barato y exacto (colores/medidas del CSS).
 - `--no-writeback` (opcional) = NO ofrecer escribir de vuelta en Jira al terminar.
 
 Usá el skill `jira-intake` como motor del intake. Corre en el hilo principal
@@ -16,7 +19,7 @@ Usá el skill `jira-intake` como motor del intake. Corre en el hilo principal
    para leer adjuntos. Si no, ofrece configurarlo (recomendado) o seguir solo-texto
    (degradado). Con token, lee el contenido de los adjuntos (PDF/mockups) vía `jira-read`
    — clave porque el spec suele estar en el diseño, no en el texto.
-1. **Fetch** del issue por MCP (+ adjuntos si hay token).
+1. **Fetch** del issue por MCP (+ adjuntos si hay token, + diseño si se pasó `--design`).
 2. **Mapeo** a un Change-Brief + **gate de readiness para SDD** (modelo en
    `references/sdd-readiness-model.md`): puntúa objetivo, alcance, criterios de
    aceptación, anclaje técnico y encaje con el dominio.

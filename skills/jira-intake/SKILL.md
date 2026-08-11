@@ -47,6 +47,12 @@ sobre un issue turbio es un spec pobre.
   **leer el contenido** de los adjuntos leíbles (PDF/imagen/.md/.txt) al scratchpad. Ese contenido
   (mockups, PDF de marca, specs visuales) alimenta el mapeo y el gate de la Fase 2. Si estás en
   modo solo-texto, saltá esto y anotá qué adjuntos quedaron sin leer.
+- **Diseño (`--design <ref>`):** resolvé el diseño según `references/design-intake.md`. Prioridad:
+  `--design` explícito > URL de Figma detectada en el ticket > adjuntos de Jira. Leé según la ref
+  (Figma MCP para URL · `Read` para path local `.html`/imagen/`.pdf`/carpeta · `jira-read` para adjuntos)
+  y armá el **design digest** compacto. Ese digest alimenta el gate (resuelve CA/alcance/objetivo) y
+  entra al Change-Brief como `design_ref` + digest. Si la tarea lleva diseño y no hay ref ni adjunto
+  legible, NO inventes la UI: bajá confianza y pedí el diseño.
 
 ## Fase 2: Mapeo + gate de readiness
 

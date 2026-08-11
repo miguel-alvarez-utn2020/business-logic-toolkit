@@ -48,11 +48,11 @@ Hace cuatro cosas:
 **Requisito:** CLI de OpenSpec (`@fission-ai/openspec`) instalado + proyecto inicializado (`openspec init`), y `docs/business-logic.xml` ya verificado.
 **Cómo trabaja:** *descubrimiento* (propone el mapa de capabilities y **para y espera tu OK**) → *generación* → *validación* (`openspec validate`). Con `--trace` agrega la referencia a las reglas (BR) dentro de cada spec.
 
-### `/from-jira <ISSUE-KEY> [--no-writeback]`
+### `/from-jira <ISSUE-KEY> [--design <figma-url|path|jira>] [--no-writeback]`
 **Qué hace:** convierte una tarea de Jira en un *change* de OpenSpec. Trae el issue por MCP, lo mapea a un *Change-Brief* y mide con un **gate de readiness** si la tarea está lista para SDD; si le falta info (sobre todo criterios de aceptación), **frena y pide aclaración** en vez de generar un spec pobre. Al confirmar, delega la generación al subagente `change-author`.
 **Cuándo usarlo:** para que el "prompt" de trabajo sea la tarea definida en Jira, no un texto suelto.
 **Produce:** un change en `openspec/changes/<change-id>/` (proposal/specs/design/tasks). Opcional (con confirmación): comenta y transiciona el issue en Jira (*write-back*).
-**Requisito:** CLI de OpenSpec + connector de Atlassian (Jira) autorizado (desde la config de connectors de claude.ai). Para **leer el contenido de los adjuntos** del ticket (PDF de marca, mockups), además un token de API scoped (ver skill `jira-read`); si no está, un preflight ofrece configurarlo o seguir solo-texto (degradado).
+**Requisito:** CLI de OpenSpec + connector de Atlassian (Jira) autorizado (desde la config de connectors de claude.ai). Para **leer el contenido de los adjuntos** del ticket (PDF de marca, mockups), además un token de API scoped (ver skill `jira-read`); si no está, un preflight ofrece configurarlo o seguir solo-texto (degradado). Para pasarle el **diseño visual** del change, `--design <ref>`: URL de Figma (conector MCP), path local (`.html`/imagen/`.pdf`/carpeta) o `jira` (adjuntos). HTML local suele ser lo más barato y exacto. Ver `skills/jira-intake/references/design-intake.md`.
 **Cómo cuida la calidad:** el gate puntúa objetivo, alcance, criterios de aceptación, anclaje técnico y encaje con el dominio (umbral 85%); no genera con input turbio ni inventa criterios en silencio. Cuando hay token, resuelve dimensiones también desde los adjuntos de diseño (el spec suele vivir en el PDF/mockup, no en el texto). Después del change, seguís con el flujo nativo de OpenSpec (`/opsx:apply` → `/opsx:archive`).
 
 ### `jira-read` (skill) — leer una tarea de Jira con sus adjuntos
